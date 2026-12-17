@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FB Ads Bot — Ads Manager Automator</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar__brand">
+        <img src="../icons/icon48.png" alt="FB Ads Bot" class="topbar__logo">
+        <div>
+          <div class="topbar__title">FB Ads Bot</div>
+          <div class="topbar__sub">
+            <span id="bot-status-dot" class="status-dot status-dot--off"></span>
+            <span id="bot-status-text">พร้อมทำงาน</span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar__actions">
+        <button type="button" id="adsmanager-pill" class="mode-pill mode-pill--demo" title="คลิกเพื่อเช็กแท็บ Ads Manager">
+          ตรวจแท็บ Ads...
+        </button>
+        <button type="button" id="view-mode-btn" class="btn btn--xs btn--ghost view-switch-btn" title="เปิดดูแบบเต็มจอ หรือสลับกลับไปแบบ Sidebar">
+          ⛶ เต็มจอ
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 3-Tab Navigation -->
+    <nav class="nav-tabs" aria-label="เมนูหลัก">
+      <button type="button" class="nav-tab is-active" data-tab="automate">
+        <span class="nav-tab__icon">⚡</span>
+        <span>สร้างแอด</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="logs">
+        <span class="nav-tab__icon">📜</span>
+        <span>ประวัติ</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="settings">
+        <span class="nav-tab__icon">⚙️</span>
+        <span>ตั้งค่า</span>
+      </button>
+    </nav>
+
+    <!-- Dynamic View Container -->
+    <main id="main-content" class="main-content">
+      <div class="empty-state">กำลังโหลดระบบ...</div>
+    </main>
+  </div>
+
+  <!-- Reusable Modal & Toast Containers -->
+  <div id="modal-backdrop" class="modal-backdrop hidden"></div>
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

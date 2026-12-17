@@ -1,0 +1,10 @@
+{
+  "name": "fb-ads-bot-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone Chrome Extension (MV3) for creating, controlling, and automating Facebook Ads via Meta Marketing API.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

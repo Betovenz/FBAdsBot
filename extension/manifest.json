@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "FB Ads Bot — Meta Ads Creator & Controller",
+  "version": "1.0.0",
+  "description": "สร้าง ควบคุม และตั้งกฎอัตโนมัติสำหรับโฆษณา Facebook (Meta Marketing API) ผ่าน Chrome Side Panel",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "เปิด FB Ads Bot",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel/index.html"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "notifications",
+    "sidePanel",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://graph.facebook.com/*",
+    "https://adsmanager.facebook.com/*",
+    "https://business.facebook.com/*",
+    "https://api.telegram.org/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://openrouter.ai/*",
+    "https://api.openai.com/*",
+    "https://shopee.co.th/*",
+    "https://*.shopee.co.th/*",
+    "https://shp.ee/*",
+    "https://*.shp.ee/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://adsmanager.facebook.com/*",
+        "https://business.facebook.com/*"
+      ],
+      "js": [
+        "content/adsmanager-bridge.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
