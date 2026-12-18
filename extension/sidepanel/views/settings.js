@@ -61,7 +61,7 @@ export async function renderSettingsView(container, ctx) {
           <select id="ai-gemini-model" class="select">
             ${GEMINI_FALLBACK_MODELS.map(
               (m) =>
-                `<option value="${m}" ${(ai.geminiModel || "gemini-2.5-flash") === m ? "selected" : ""}>${escapeHtml(m)}</option>`
+                `<option value="${m}" ${(ai.geminiModel || "gemini-3.5-flash-lite") === m ? "selected" : ""}>${escapeHtml(m)}</option>`
             ).join("")}
           </select>
           <span class="field__hint">หากโมเดลที่เลือกติดโควตา ระบบจะสลับไปใช้โมเดล Gemini สำรองให้อัตโนมัติ</span>
@@ -78,7 +78,7 @@ export async function renderSettingsView(container, ctx) {
         </div>
         <div class="field">
           <label class="field__label" for="ai-openrouter-model">โมเดล OpenRouter</label>
-          <input type="text" id="ai-openrouter-model" class="input" list="ai-openrouter-datalist" placeholder="google/gemini-2.5-flash" value="${escapeHtml(ai.openrouterModel || "google/gemini-2.5-flash")}">
+          <input type="text" id="ai-openrouter-model" class="input" list="ai-openrouter-datalist" placeholder="google/gemini-3.5-flash-lite" value="${escapeHtml(ai.openrouterModel || "google/gemini-3.5-flash-lite")}">
           <datalist id="ai-openrouter-datalist">
             ${OPENROUTER_SUGGESTED_MODELS.map((m) => `<option value="${escapeHtml(m)}"></option>`).join("")}
           </datalist>
@@ -163,9 +163,9 @@ function bindSettingsEvents(container, ctx) {
       ai: {
         provider,
         geminiApiKey: container.querySelector("#ai-gemini-key")?.value.trim() || "",
-        geminiModel: container.querySelector("#ai-gemini-model")?.value.trim() || "gemini-2.5-flash",
+        geminiModel: container.querySelector("#ai-gemini-model")?.value.trim() || "gemini-3.5-flash-lite",
         openrouterApiKey: container.querySelector("#ai-openrouter-key")?.value.trim() || "",
-        openrouterModel: container.querySelector("#ai-openrouter-model")?.value.trim() || "google/gemini-2.5-flash",
+        openrouterModel: container.querySelector("#ai-openrouter-model")?.value.trim() || "google/gemini-3.5-flash-lite",
         customPrompt: container.querySelector("#ai-custom-prompt")?.value.trim() || "",
         criteria: {
           ...(current.ai?.criteria || DEFAULT_TARGETING_CRITERIA),

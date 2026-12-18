@@ -404,13 +404,13 @@ export const AI_PROVIDERS = {
     id: "gemini",
     label: "Google Gemini",
     hint: "aistudio.google.com",
-    defaultModel: "gemini-2.5-flash",
+    defaultModel: "gemini-3.5-flash-lite",
   },
   openrouter: {
     id: "openrouter",
     label: "OpenRouter",
     hint: "openrouter.ai · รวมหลายโมเดล",
-    defaultModel: "google/gemini-2.5-flash",
+    defaultModel: "google/gemini-3.5-flash-lite",
   },
   openai: {
     id: "openai",
@@ -421,16 +421,16 @@ export const AI_PROVIDERS = {
 };
 
 export const GEMINI_FALLBACK_MODELS = [
+  "gemini-3.8-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.5-flash",
   "gemini-2.5-flash",
-  "gemini-2.5-flash-lite",
-  "gemini-2.0-flash",
-  "gemini-2.0-flash-lite",
   "gemini-2.5-pro",
 ];
 
 export const OPENROUTER_SUGGESTED_MODELS = [
+  "google/gemini-3.5-flash-lite",
   "google/gemini-2.5-flash",
-  "google/gemini-2.5-flash-lite",
   "openai/gpt-4o-mini",
   "anthropic/claude-sonnet-4",
   "deepseek/deepseek-chat",

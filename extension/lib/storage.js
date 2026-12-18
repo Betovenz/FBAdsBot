@@ -90,9 +90,9 @@ export function getDefaultSettings() {
     ai: {
       provider: "gemini", // "gemini" | "openrouter" | "openai"
       geminiApiKey: "",
-      geminiModel: "gemini-2.5-flash",
+      geminiModel: "gemini-3.5-flash-lite",
       openrouterApiKey: "",
-      openrouterModel: "google/gemini-2.5-flash",
+      openrouterModel: "google/gemini-3.5-flash-lite",
       openaiApiKey: "",
       openaiModel: "gpt-4o-mini",
       customPrompt: "",
