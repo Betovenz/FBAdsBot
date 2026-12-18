@@ -74,7 +74,7 @@ test("askGemini falls back across models on transient error and stops immediatel
     prompt: "hello",
     fetchImpl: transientFetch,
   });
-  assert.equal(res.model, "gemini-2.5-flash-lite");
+  assert.equal(res.model, "gemini-3.8-flash");
   assert.equal(calls.length, 2);
 
   let fatalCalls = 0;
